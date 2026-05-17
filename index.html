@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Germany Study Timeline — Post-Admission Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.9.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  --navy:    #0f1e35;
+  --navy2:   #162844;
+  --ink:     #1a2740;
+  --steel:   #2d5a8a;
+  --sky:     #4a90c4;
+  --gold:    #d4a843;
+  --gold2:   #e8c068;
+  --cream:   #f7f3ed;
+  --paper:   #faf8f5;
+  --mist:    #eeeae4;
+  --warm:    #e8e0d4;
+  --text:    #1a2740;
+  --text2:   #4a5568;
+  --text3:   #8a96a8;
+  --border:  rgba(15,30,53,0.12);
+  --border2: rgba(15,30,53,0.07);
+  --success: #2d7a4a;
+  --success-bg: #e8f5ee;
+  --warning: #8a5c1a;
+  --warning-bg: #fdf3e0;
+  --danger:  #8a2020;
+  --danger-bg: #fde8e8;
+  --info:    #1a4a7a;
+  --info-bg: #e8f0fa;
+  --radius:  10px;
+  --radius-lg: 16px;
+  --shadow:  0 1px 3px rgba(15,30,53,0.08), 0 4px 16px rgba(15,30,53,0.06);
+  --shadow-lg: 0 4px 24px rgba(15,30,53,0.12), 0 1px 3px rgba(15,30,53,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--gold);
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 60px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+.header-flag {
+  font-size: 22px;
+  line-height: 1;
+}
+.header-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+.header-title span {
+  color: var(--gold2);
+}
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  background: transparent;
+  border: 0.5px solid rgba(255,255,255,0.15);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.nav-btn.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+}
+.nav-btn.primary:hover { background: var(--gold2); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 3rem 1.5rem 2.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(212,168,67,0.2);
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .8rem;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 5vw, 44px);
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: .8rem;
+  letter-spacing: -0.5px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold2);
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  max-width: 540px;
+  margin: 0 auto 1.5rem;
+  font-weight: 300;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hero-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 0.5px solid rgba(212,168,67,0.3);
+  color: rgba(255,255,255,0.6);
+  background: rgba(212,168,67,0.07);
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── DATE SETUP CARD ── */
+.setup-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.setup-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--navy);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.setup-text { flex: 1; min-width: 160px; }
+.setup-text label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.setup-text small { font-size: 12px; color: var(--text3); }
+.setup-input-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.setup-input-wrap input[type=date] {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+  cursor: pointer;
+  outline: none;
+  transition: border-color .15s;
+}
+.setup-input-wrap input[type=date]:focus { border-color: var(--sky); }
+.sem-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: none;
+}
+.sem-pill.wise { background: var(--info-bg); color: var(--info); display: inline-block; }
+.sem-pill.sose { background: var(--success-bg); color: var(--success); display: inline-block; }
+
+/* ── STATS ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  box-shadow: var(--shadow);
+}
+.stat-card .label { font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: var(--text3); margin-bottom: 6px; }
+.stat-card .value { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text); line-height: 1; }
+.stat-card .value.green { color: var(--success); }
+.stat-card .value.amber { color: var(--warning); }
+.stat-card .value.navy  { color: var(--navy); }
+
+/* ── PROGRESS ── */
+.progress-wrap { margin-bottom: 1.5rem; }
+.progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+.progress-bar { height: 5px; background: var(--mist); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--steel), var(--sky)); border-radius: 3px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+
+/* ── RESET ── */
+.toolbar { display: flex; justify-content: flex-end; margin-bottom: 1rem; gap: 8px; }
+.btn-ghost {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text3);
+  background: transparent;
+  border: 0.5px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-ghost:hover { background: var(--mist); color: var(--text); }
+.btn-ghost.expand { color: var(--steel); border-color: rgba(45,90,138,0.25); }
+
+/* ── PHASE ── */
+.phase-wrap { margin-bottom: 10px; }
+.phase-header {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: .9rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all .15s;
+  box-shadow: var(--shadow);
+  user-select: none;
+}
+.phase-header:hover { background: var(--paper); box-shadow: var(--shadow-lg); }
+.phase-header.open {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom-color: transparent;
+}
+.phase-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.phase-meta { min-width: 0; }
+.phase-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.phase-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+.phase-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ph-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.ph-badge.todo    { background: var(--mist); color: var(--text3); }
+.ph-badge.active  { background: var(--warning-bg); color: var(--warning); }
+.ph-badge.done    { background: var(--success-bg); color: var(--success); }
+.chevron-icon { font-size: 16px; color: var(--text3); transition: transform .2s; }
+.chevron-icon.open { transform: rotate(180deg); }
+
+/* ── PHASE BODY ── */
+.phase-body {
+  display: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.phase-body.open { display: block; }
+.phase-note {
+  margin: 1rem 1rem .5rem;
+  padding: .7rem .9rem;
+  background: var(--info-bg);
+  border-left: 3px solid var(--sky);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 12px;
+  color: var(--info);
+  line-height: 1.6;
+}
+.phase-note i { vertical-align: -2px; margin-right: 4px; }
+.steps-list { padding: .5rem 1rem 1rem; display: flex; flex-direction: column; gap: 6px; }
+
+/* ── STEP ── */
+.step-row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: .75rem .85rem;
+  background: var(--paper);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  transition: all .15s;
+}
+.step-row:hover { background: var(--cream); border-color: var(--border); }
+.step-row.done { opacity: .6; }
+.step-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1.5px solid var(--warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all .15s;
+  background: #fff;
+}
+.step-check:hover { border-color: var(--sky); }
+.step-check.checked { background: var(--success); border-color: var(--success); }
+.step-check.checked::after { content: "✓"; font-size: 11px; font-weight: 700; color: #fff; }
+.step-content {}
+.step-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; }
+.step-row.done .step-title { text-decoration: line-through; color: var(--text3); }
+.step-detail { font-size: 12px; color: var(--text2); line-height: 1.6; margin-top: 3px; }
+.step-detail a { color: var(--steel); text-decoration: underline; text-decoration-color: rgba(45,90,138,0.3); text-underline-offset: 2px; }
+.step-detail a:hover { color: var(--sky); }
+.step-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--mist);
+  color: var(--text3);
+  font-weight: 500;
+}
+.tag.urgent { background: var(--danger-bg); color: var(--danger); }
+.tag.due    { background: var(--warning-bg); color: var(--warning); }
+.tag.done-tag { background: var(--success-bg); color: var(--success); }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(212,168,67,0.2);
+  padding: 1.5rem;
+  text-align: center;
+}
+.footer-text { font-size: 12px; color: rgba(255,255,255,0.35); }
+.footer-text a { color: var(--gold); text-decoration: none; }
+.footer-text a:hover { color: var(--gold2); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 26px; }
+  .header-title { font-size: 15px; }
+  .phase-header { grid-template-columns: 36px 1fr auto; padding: .75rem .9rem; }
+  .phase-num { width: 34px; height: 34px; font-size: 16px; }
+  .ph-badge { display: none; }
+  .nav-btn span { display: none; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.phase-wrap { animation: fadeUp .4s ease both; }
+.phase-wrap:nth-child(1) { animation-delay: .05s; }
+.phase-wrap:nth-child(2) { animation-delay: .10s; }
+.phase-wrap:nth-child(3) { animation-delay: .15s; }
+.phase-wrap:nth-child(4) { animation-delay: .20s; }
+.phase-wrap:nth-child(5) { animation-delay: .25s; }
+.phase-wrap:nth-child(6) { animation-delay: .30s; }
+.phase-wrap:nth-child(7) { animation-delay: .35s; }
+
+/* SUPABASE: AUTH PANE STYLES */
+#auth-pane {
+  max-width: 500px;
+  margin: 40px auto 40px;
+  padding: 1rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  display: none;
+}
+#auth-pane h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5em;
+  margin: 0 0 0.8rem;
+}
+#auth-message {
+  margin-top: 0.5rem;
+  font-size: 0.8em;
+  padding: 0.4rem;
+  border-radius: var(--radius);
+}
+</style>
+</head>
+<body>
+
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <span class="header-flag">🇩🇪</span>
+      <span class="header-title">Germany Study <span>Timeline</span></span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn" onclick="expandAll()"><i class="ti ti-arrows-maximize"></i> <span>Expand all</span></button>
+      <button class="nav-btn" onclick="resetAll()"><i class="ti ti-refresh"></i> <span>Reset</span></button>
+      <!-- SUPABASE: LOGOUT BUTTON (shown only when logged in) -->
+      <button id="nav-logout" class="nav-btn primary" onclick="supabase.auth.signOut()"
+              style="display:none;"><i class="ti ti-logout"></i> <span>Logout</span></button>
+      <!-- SUPABASE: HIDDEN SIGN‑IN BUTTON (just for JS linkage) -->
+      <button id="nav-signin" class="nav-btn" style="display:none;"></button>
+    </nav>
+  </div>
+</header>
+
+
+<!-- SUPABASE: AUTH PANE -->
+<div id="auth-pane">
+  <h2>Sign in to sync your timeline</h2>
+
+  <div>
+    <label style="display:block; font-size:0.75em; font-weight:600; margin-bottom:3px;">Email</label>
+    <input type="email" id="auth-email" placeholder="you@example.com"
+           style="width:100%; padding:0.4rem 0.6rem; border:1px solid var(--border); border-radius:var(--radius); font-size:0.85em;">
+  </div>
+
+  <div style="margin-top:0.8rem;">
+    <label style="display:block; font-size:0.75em; font-weight:600; margin-bottom:3px;">Password</label>
+    <input type="password" id="auth-password"
+           style="width:100%; padding:0.4rem 0.6rem; border:1px solid var(--border); border-radius:var(--radius); font-size:0.85em;">
+  </div>
+
+  <button class="nav-btn primary" style="margin-top:0.5rem; margin-right:0.5rem;" onclick="signIn()">Login</button>
+  <button class="nav-btn"                 style="margin-top:0.5rem;" onclick="signUp()">Create account</button>
+
+  <button id="auth-magic" class="nav-btn" style="margin-top:0.8rem; width:100%;"
+          onclick="signInMagic()">Send magic link</button>
+
+  <button id="auth-reset" class="nav-btn" style="margin-top:0.5rem; width:100%;"
+          onclick="resetPassword()">Forgot password?</button>
+
+  <div id="auth-message"></div>
+</div>
+
+
+<section class="hero" id="hero-section">
+  <p class="hero-eyebrow">Post-admission checklist</p>
+  <h1>From admission letter<br>to <em>enrolled student</em></h1>
+  <p class="hero-sub">A complete step-by-step timeline covering your Sperrkonto, health insurance, student visa, and final university enrollment.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">🏦 Blocked account (Sperrkonto)</span>
+    <span class="hero-tag">🏥 Statutory health insurance</span>
+    <span class="hero-tag">✈️ Student visa (Type D)</span>
+    <span class="hero-tag">🎓 Immatrikulation</span>
+    <span class="hero-tag">📋 APS certificate</span>
+    <span class="hero-tag">🏠 Anmeldung</span>
+  </div>
+</section>
+
+
+<main class="main" id="main-section">
+
+
+  <!-- Setup -->
+  <div class="setup-card">
+    <div class="setup-icon"><i class="ti ti-calendar-event"></i></div>
+    <div class="setup-text">
+      <label for="admit-date">Your admission letter date</label>
+      <small>Sets due-date countdowns for every time-sensitive step</small>
+    </div>
+    <div class="setup-input-wrap">
+      <input type="date" id="admit-date" onchange="setAdmitDate(this.value)">
+      <span class="sem-pill" id="sem-pill"></span>
+    </div>
+  </div>
+
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="label">Total steps</div>
+      <div class="value navy" id="s-total">24</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Completed</div>
+      <div class="value green" id="s-done">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Remaining</div>
+      <div class="value amber" id="s-rem">24</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Progress</div>
+      <div class="value" id="s-pct">0%</div>
+    </div>
+  </div>
+
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Overall progress</span>
+      <span id="prog-label">0 of 24 steps done</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+
+  <!-- Timeline -->
+  <div id="timeline"></div>
+
+
+</main>
+
+
+<footer class="site-footer" id="footer-section">
+  <p class="footer-text">
+    Progress auto-saved in your browser · Always verify requirements with your specific university and German embassy ·
+    <a href="https://www.daad.de" target="_blank" rel="noopener">DAAD</a> ·
+    <a href="https://www.uni-assist.de" target="_blank" rel="noopener">Uni-Assist</a> ·
+    <a href="https://www.make-it-in-germany.com" target="_blank" rel="noopener">Make it in Germany</a>
+  </p>
+</footer>
+
+
+<!-- SUPABASE: CDN + CLIENT + AUTH FUNCTIONS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script>
+  const supabaseUrl = 'https://ktwscrjvnbnuantlpbxy.supabase.co';
+  const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt0d3Njcmp2bmJudWFudGxwYnh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg5MTQ0ODMsImV4cCI6MjA5NDQ5MDQ4M30.N6WEBCv3_duF7R00HoTO7I_Vd_II6ydfZBsAwnYQhKQ';
+  const supabase = supabase.createClient(supabaseUrl, supabaseAnonKey);
+</script>
+
+<script>
+  // SUPABASE: PHASES AND DATA (++ your existing JS from here on)
+  const PHASES = [
+    {
+      id:"p1",
+      color:"#162844", bg:"#e8eef5", icon:"ti-mail-opened",
+      num:"01", label:"Phase 1", title:"Admission received",
+      sub:"Week 0–1 · Read carefully, note every deadline", weeks:[0,1],
+      steps:[
+        {id:"s1", title:"Read your admission letter carefully",
+         detail:"Note: semester start date, enrollment deadline, required documents, any conditions (language proof, APS certificate, tuition fee). Check if your admission is conditional or unconditional.",
+         meta:{time:"Day 0", effort:"30 min"}, urgent:false},
+        {id:"s2", title:"Confirm your acceptance (if required)",
+         detail:"Some universities require a formal acceptance reply within 1–2 weeks via email or their portal. Check your letter — missing this can forfeit your place.",
+         meta:{time:"Day 1–3", effort:"15 min"}, urgent:false},
+        {id:"s3", title:"Write down all critical deadlines",
+         detail:"Create a personal list of: enrollment deadline, semester start date, orientation week, semester fee payment deadline, and visa appointment lead-time. These govern everything else.",
+         meta:{time:"Day 1", effort:"15 min"}, urgent:false},
+      ]
+    },
+    {
+      id:"p2",
+      color:"#0a4a33", bg:"#e0f5ec", icon:"ti-building-bank",
+      num:"02", label:"Phase 2", title:"Blocked account (Sperrkonto)",
+      sub:"Weeks 1–4 · Start immediately — takes 2–4 weeks",
+      note:"Required for your student visa. The German embassy requires proof of €11,208/year (€934/month × 12) in a blocked German bank account. Open this first — before booking your visa appointment.",
+      weeks:[1,4],
+      steps:[
+        {id:"s4", title:"Choose a blocked account provider",
+         detail:"Recommended options: <a href='https://fintiba.com' target='_blank' rel='noopener'>Fintiba</a> (fastest, 1–3 days setup, widely trusted), <a href='https://expatrio.com' target='_blank' rel='noopener'>Expatrio</a> (can bundle with health insurance), <a href='https://coracle.de' target='_blank' rel='noopener'>Coracle</a>. All are officially accepted by German embassies. Compare fees (~€50–100 setup + monthly fee).",
+         meta:{time:"Week 1", effort:"1 hr research"}, urgent:false},
+        {id:"s5", title:"Register and complete identity verification (KYC)",
+         detail:"Create your account and complete KYC — typically a passport photo upload + live video call or PostIdent process. Have your passport and admission letter ready. Processing: 1–3 business days.",
+         meta:{time:"Week 1", effort:"45 min"}, urgent:false},
+        {id:"s6", title:"Transfer the required funds (min €11,208)",
+         detail:"Wire at least €11,208 from your home bank account. International wire transfers typically take 3–7 business days. Factor in exchange rate and transfer fees. Some providers allow installment deposits — check their rules.",
+         meta:{time:"Week 1–2", effort:"Bank transfer"}, urgent:false},
+        {id:"s7", title:"Receive official Sperrkonto confirmation letter",
+         detail:"Once funds are verified, the provider issues an official German-language confirmation letter (Bescheinigung). Download the PDF and also request a printed copy. This is a mandatory visa document — don't proceed to visa appointment without it.",
+         meta:{time:"Week 2–4", effort:"Wait"}, urgent:true},
+      ]
+    },
+    {
+      id:"p3",
+      color:"#1a3a6a", bg:"#e0eaf8", icon:"ti-shield-heart",
+      num:"03", label:"Phase 3", title:"Statutory health insurance (GKV)",
+      sub:"Weeks 2–5 · Required before visa appointment",
+      note:"Germany mandates public statutory health insurance (gesetzliche Krankenversicherung, GKV) for all students. Private insurance is generally NOT accepted for university enrollment. Student rate is ~€120–130/month (fixed by law).",
+      weeks:[2,5],
+      steps:[
+        {id:"s8", title:"Choose a statutory health insurer (Krankenkasse)",
+         detail:"Top picks for international students: <a href='https://tk.de/en' target='_blank' rel='noopener'>TK (Techniker Krankenkasse)</a> (excellent English support), <a href='https://barmer.de' target='_blank' rel='noopener'>BARMER</a>, <a href='https://dak.de' target='_blank' rel='noopener'>DAK-Gesundheit</a>, or AOK (regional). They all offer the same basic coverage — differentiate on English service quality and app experience.",
+         meta:{time:"Week 2", effort:"1 hr research"}, urgent:false},
+        {id:"s9", title:"Apply online from abroad (before arrival)",
+         detail:"Most GKV insurers allow online applications from abroad. You'll need: passport, university admission letter, and a German address (your university dorm or initial accommodation address works). Select the student tariff (Studententarif). Some require a German bank account — Fintiba/Expatrio accounts may qualify.",
+         meta:{time:"Week 2–3", effort:"1–2 hrs"}, urgent:false},
+        {id:"s10", title:"Receive health insurance certificate (Versicherungsbescheinigung)",
+         detail:"The insurer sends an official certificate confirming your GKV coverage. This is required for BOTH your visa application AND university enrollment. Request a digital copy immediately and a printed original by post. Keep multiple copies.",
+         meta:{time:"Week 3–5", effort:"Wait"}, urgent:true},
+      ]
+    },
+    {
+      id:"p4",
+      color:"#5a1a0a", bg:"#fae8e0", icon:"ti-certificate",
+      num:"04", label:"Phase 4", title:"Document preparation",
+      sub:"Weeks 1–6 · Run in parallel with Phases 2 & 3",
+      note:"Certified translations take 2–4 weeks. APS certificate (required from China, India, Pakistan, Vietnam, Mongolia, Bangladesh) takes 4–8 weeks. Start these in Week 1.",
+      weeks:[1,6],
+      steps:[
+        {id:"s11", title:"Gather all original academic documents",
+         detail:"Bachelor's degree certificate, all official transcripts (all semesters), secondary school leaving certificate/A-levels/Matric+FSc. Must be originals or certified true copies — simple photocopies and scanned PDFs from you directly are NOT accepted.",
+         meta:{time:"Week 1", effort:"1–2 days"}, urgent:false},
+        {id:"s12", title:"Commission certified German translations",
+         detail:"All documents not in German or English must be translated by a <em>vereidigter Übersetzer</em> (sworn/certified translator). Find one via the BDÜG directory or your country's German embassy website. Cost: €30–80/page. Lead time: 2–4 weeks. Order immediately.",
+         meta:{time:"Week 1–2 to order", effort:"2–4 weeks lead time"}, urgent:true},
+        {id:"s13", title:"Apply for APS certificate (if required)",
+         detail:"Required for: China, India, Pakistan, Vietnam, Mongolia, Bangladesh, Iran, and several others. Apply at the German Embassy. For Pakistan: <a href='https://islamabad.diplo.de' target='_blank' rel='noopener'>German Embassy Islamabad</a>, APS section. Fee: ~PKR 20,000. Timeline: 4–8 weeks. This is your longest lead-time item — apply in Week 1.",
+         meta:{time:"Week 1", effort:"4–8 weeks processing"}, urgent:true},
+        {id:"s14", title:"Verify and copy language certificates",
+         detail:"Confirm your certificate meets the university minimum: German programs usually require DSH-2 or TestDaF TDN 4 in all four parts. English programs: IELTS 6.5+ or TOEFL iBT 90+. Request additional certified copies from the testing body if needed.",
+         meta:{time:"Week 1–2", effort:"1–2 hrs"}, urgent:false},
+        {id:"s15", title:"Get biometric passport photos",
+         detail:"Get 8–10 recent biometric photos: 35×45mm, white background, no glasses, neutral expression, looking straight. These are needed for: visa application form, Anmeldung, university ID, and transport ID. Studio photos recommended over machine photos.",
+         meta:{time:"Week 2", effort:"30 min"}, urgent:false},
+      ]
+    },
+    {
+      id:"p5",
+      color:"#4a1a7a", bg:"#eee8f8", icon:"ti-plane",
+      num:"05", label:"Phase 5", title:"Student visa application",
+      sub:"Weeks 4–12 · Book embassy appointment immediately",
+      note:"Apply for a national visa (Nationales Visum, Type D) for study purposes. Citizens of USA, Canada, UK, Australia, NZ, Japan, South Korea, Israel, and some others may enter Germany first on a short-stay visa and apply for a residence permit (Aufenthaltserlaubnis) at the local Ausländerbehörde within 90 days.",
+      weeks:[4,12],
+      steps:[
+        {id:"s16", title:"Book German embassy visa appointment",
+         detail:"Book immediately — appointments at German embassies book out 4–8 weeks. In Pakistan: <a href='https://service2.diplo.de/rktermin/extern/choose_realmsList.do?locationCode=isla&request_locale=en' target='_blank' rel='noopener'>Book via diplo.de</a>. Check for cancellation slots regularly. Some embassies have separate slots for student visas — select the correct category.",
+         meta:{time:"Week 4 — book now", effort:"30 min online"}, urgent:true},
+        {id:"s17", title:"Assemble the complete visa document package",
+         detail:"Standard requirements: valid passport (6+ months beyond intended stay, 2 blank pages), completed visa application form (2 copies), biometric photos (2–4), university admission letter, Sperrkonto confirmation (€11,208+), GKV health insurance certificate, APS certificate, certified degree + transcripts, language certificate, CV (Lebenslauf), motivation letter. Verify against your specific embassy's checklist — requirements vary.",
+         meta:{time:"Week 5–9", effort:"1–2 days to compile"}, urgent:false},
+        {id:"s18", title:"Attend visa appointment and submit documents",
+         detail:"Arrive 15 minutes early. Pay visa fee (currently €75; reduced for some nationalities — confirm with embassy). The interviewer may ask about your study plans, financial situation, ties to home country, and intention to return. Answer honestly and concisely. You'll get a receipt — keep it.",
+         meta:{time:"Appointment day", effort:"Half day"}, urgent:false},
+        {id:"s19", title:"Track visa application and collect passport",
+         detail:"Processing: typically 6–12 weeks (varies heavily by embassy and season — summer is slowest). Check status via your embassy's online tracker or reference number. Do not book one-way flights until visa is confirmed. Once approved, collect your passport with the visa sticker — check all details immediately.",
+         meta:{time:"Week 6–14", effort:"Wait"}, urgent:true},
+      ]
+    },
+    {
+      id:"p6",
+      color:"#1a4a1a", bg:"#e0f0e0", icon:"ti-home-check",
+      num:"06", label:"Phase 6", title:"Pre-arrival & local registration",
+      sub:"Weeks 8–14 · After visa approved",
+      weeks:[8,14],
+      steps:[
+        {id:"s20", title:"Secure accommodation in Germany",
+         detail:"Options: Studentenwerk dorm (apply early — often 3–6 month waitlists; apply the day you receive admission), private WG (shared flat) via <a href='https://www.wg-gesucht.de' target='_blank' rel='noopener'>WG-Gesucht.de</a> or <a href='https://www.immobilienscout24.de' target='_blank' rel='noopener'>ImmobilienScout24</a>, or temporary guesthouse for the first 1–2 weeks. Confirm you have a German postal address before flying.",
+         meta:{time:"Week 8–10", effort:"1–2 weeks search"}, urgent:false},
+        {id:"s21", title:"Register your address (Anmeldung) — within 2 weeks of arrival",
+         detail:"Legally required within 14 days of arriving in Germany. Visit your local Einwohnermeldeamt (registration office / Bürgeramt). Bring: passport + visa, rental contract or landlord's confirmation letter (Wohnungsgeberbestätigung — ask your landlord for this). You'll receive a Meldebescheinigung (registration certificate). This is needed for: German bank account, tax ID, student ID, and many other things.",
+         meta:{time:"Within 14 days of arrival", effort:"1–2 hrs"}, urgent:true},
+        {id:"s22", title:"Open a German bank account",
+         detail:"With your Meldebescheinigung, you can open a full German bank account. Recommended free accounts: <a href='https://n26.com' target='_blank' rel='noopener'>N26</a>, <a href='https://www.deutschebank.de' target='_blank' rel='noopener'>Deutsche Bank</a> (student account), Commerzbank, or Sparkasse. Needed for semester fee payment and monthly Sperrkonto releases.",
+         meta:{time:"Week 1–2 after arrival", effort:"1–2 hrs"}, urgent:false},
+      ]
+    },
+    {
+      id:"p7",
+      color:"#1a1a4a", bg:"#e8e8f8", icon:"ti-school",
+      num:"07", label:"Phase 7", title:"Final university enrollment (Immatrikulation)",
+      sub:"By enrollment deadline · The finish line",
+      note:"Enrollment (Immatrikulation) is the final official step. Missing the deadline means losing your place for the semester. Your university's enrollment deadline is typically 4–8 weeks before semester start — confirm this date first.",
+      weeks:[10,16],
+      steps:[
+        {id:"s23", title:"Pay the semester fee (Semesterbeitrag)",
+         detail:"Transfer the semester fee (typically €250–400; varies by university and state — includes student union contribution and usually a public transit semester ticket). Transfer to the exact university IBAN with your Matrikelnummer or application number as the payment reference. Keep the bank transfer confirmation/receipt — you'll need to submit it.",
+         meta:{time:"Before enrollment deadline", effort:"Bank transfer"}, urgent:true},
+        {id:"s24", title:"Submit all enrollment documents",
+         detail:"Upload to the university portal or send by post (check your university's instructions): signed enrollment application form, university admission letter, GKV health insurance certificate (original or certified copy), semester fee payment receipt, certified copies of Bachelor's degree + transcripts, APS certificate (if applicable), language certificate (DSH/TestDaF/IELTS/TOEFL), passport copy, biometric passport photo. Some universities require originals by post — check.",
+         meta:{time:"Before enrollment deadline", effort:"1–2 days compile & submit"}, urgent:true},
+        {id:"s25", title:"Receive student ID and Matrikelnummer",
+         detail:"The university confirms your enrollment and issues your official student ID card (Studierendenausweis) and matriculation number (Matrikelnummer) by post or digitally. This activates: university email, campus Wi-Fi and IT, library access, semester transit ticket, student discounts, and access to course registration systems.",
+         meta:{time:"1–3 weeks after submission", effort:"Wait"}, urgent:false},
+      ]
+    },
+  ];
+
+  const TOTAL = PHASES.reduce((a,p)=>a+p.steps.length, 0);
+  let checked = new Set();
+  let admitDate = '';
+
+  // ==== SUPABASE: AUTH & UI MANAGEMENT ====
+
+  function showAuth(show) {
+    document.getElementById('auth-pane').style.display = show ? 'block' : 'none';
+    document.getElementById('hero-section').style.display = show ? 'none' : '';
+    document.getElementById('main-section').style.display = show ? 'none' : '';
+    document.getElementById('footer-section').style.display = show ? 'none' : '';
+    document.getElementById('timeline').style.display = show ? 'none' : 'block';
+  }
+
+  async function updateAuthUI() {
+    const { data: { session } } = await supabase.auth.getSession();
+    const navLogout = document.getElementById('nav-logout');
+    const navSignin = document.getElementById('nav-signin');
+    const authPane = document.getElementById('auth-pane');
+
+    if (session) {
+      navLogout.style.display = 'inline-flex';
+      navSignin.style.display = 'none';
+      showAuth(false);
+      fetchAndLoadTimelineFromSupabase(session.user.id);
+    } else {
+      navLogout.style.display = 'none';
+      navSignin.style.display = 'inline-flex';
+      showAuth(true);
+    }
+  }
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    updateAuthUI();
+  });
+
+  // ==== SUPABASE: AUTH METHODS ====
+
+  async function signIn() {
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+
+    if (!email || !password) {
+      showMessage('error', 'Email and password required.');
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) showMessage('error', error.message);
+    else showMessage('success', 'Logged in!');
+  }
+
+  async function signUp() {
+    const email = document.getElementById('auth-email').value.trim();
+    const password = document.getElementById('auth-password').value;
+
+    if (!email || !password) {
+      showMessage('error', 'Email and password required.');
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) showMessage('error', error.message);
+    else showMessage('success', 'Account created! Check your email to confirm.');
+  }
+
+  async function signInMagic() {
+    const email = document.getElementById('auth-email').value.trim();
+    if (!email) {
+      showMessage('error', 'Email is required.');
+      return;
+    }
+
+    const { data, error } = await supabase.auth.signInWithOtp({
+      email,
+      options: { redirectTo: window.location.origin }
+    });
+    if (error) showMessage('error', error.message);
+    else showMessage('info', 'Check your email for the magic link.');
+  }
+
+  async function resetPassword() {
+    const email = document.getElementById('auth-email').value.trim();
+    if (!email) {
+      showMessage('error', 'Email is required.');
+      return;
+    }
+
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
+    if (error) showMessage('error', error.message);
+    else showMessage('info', 'Password reset link sent to your email.');
+  }
+
+  function showMessage(type, msg) {
+    const el = document.getElementById('auth-message');
+    const color = { success: 'var(--success)', info: 'var(--info)', error: 'var(--danger)'}[type];
+    el.style.color = color;
+    el.style.backgroundColor = { success: 'var(--success-bg)', info: 'var(--info-bg)', error: 'var(--danger-bg)'}[type];
+    el.textContent = msg;
+  }
+
+  // ==== SUPABASE: CLOUD SYNC (user_timeline) ====
+
+  const tableName = 'user_timeline';
+
+  async function saveTimelineToSupabase(userId) {
+    const payload = { user_id: userId, checked: [...checked], admit_date: admitDate };
+    const { data, error } = await supabase
+      .from(tableName)
+      .upsert(payload, { onConflict: 'user_id' });
+    if (error) {
+      showMessage('error', 'Cloud save failed. Try again.');
+      console.error(error);
+    }
+  }
+
+  async function fetchAndLoadTimelineFromSupabase(userId) {
+    const { data, error } = await supabase
+      .from(tableName)
+      .select('checked, admit_date')
+      .eq('user_id', userId)
+      .single();
+
+    if (!error && data) {
+      checked = new Set(data.checked || []);
+      admitDate = data.admit_date || '';
+      render();
+      updateStats();
+    }
+  }
+
+  // ==== YOUR ORIGINAL FUNCTIONS (with Supabase sync) ====
+
+  // Overwrite save() to sync to Supabase
+  const _save = function() {
+    try {
+      localStorage.setItem('de_timeline_v2', JSON.stringify({
+        checked: [...checked], admitDate
+      }));
+    } catch(e) {}
+  };
+
+  save = function() {
+    _save(); // still save to localStorage
+    const { data: { session } } = supabase.auth.getSession();
+    if (session) {
+      saveTimelineToSupabase(session.user.id);
+    }
+  };
+
+  // Read from localStorage
+  try {
+    const saved = localStorage.getItem('de_timeline_v2');
+    if(saved) {
+      const data = JSON.parse(saved);
+      checked = new Set(data.checked || []);
+      admitDate = data.admitDate || '';
+    }
+  } catch(e) {}
+
+  function dueDateTag(weeks, id) {
+    if(checked.has(id)) return '<span class="tag done-tag">✓ done</span>';
+    if(!admitDate) return '';
+    const end = new Date(admitDate);
+    end.setDate(end.getDate() + weeks[1] * 7);
+    const now = new Date();
+    const diff = Math.ceil((end - now) / (1000*60*60*24));
+    const fmt = end.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+    if(diff < 0)  return `<span class="tag urgent">Overdue — was ${fmt}</span>`;
+    if(diff <= 7) return `<span class="tag urgent">Due in ${diff}d (${fmt})</span>`;
+    if(diff <= 21) return `<span class="tag due">Due ${fmt}</span>`;
+    return `<span class="tag">By ${fmt}</span>`;
+  }
+
+  function updateStats() {
+    const done = checked.size;
+    const pct = Math.round(done / TOTAL * 100);
+    document.getElementById('s-total').textContent = TOTAL;
+    document.getElementById('s-done').textContent = done;
+    document.getElementById('s-rem').textContent = TOTAL - done;
+    document.getElementById('s-pct').textContent = pct + '%';
+    document.getElementById('prog-fill').style.width = pct + '%';
+    document.getElementById('prog-label').textContent = `${done} of ${TOTAL} steps done`;
+
+    PHASES.forEach(ph => {
+      const badge = document.getElementById('badge-' + ph.id);
+      if(!badge) return;
+      const ids = ph.steps.map(s => s.id);
+      const n = ids.filter(id => checked.has(id)).length;
+      if(n === ids.length) { badge.textContent = 'Done'; badge.className = 'ph-badge done'; }
+      else if(n > 0) { badge.textContent = `${n}/${ids.length} done`; badge.className = 'ph-badge active'; }
+      else { badge.textContent = 'Not started'; badge.className = 'ph-badge todo'; }
+
+      ids.forEach(id => {
+        const row = document.getElementById('row-' + id);
+        const chk = document.getElementById('chk-' + id);
+        const dueel = document.getElementById('due-' + id);
+        if(!row || !chk) return;
+        if(checked.has(id)) { row.classList.add('done'); chk.classList.add('checked'); }
+        else { row.classList.remove('done'); chk.classList.remove('checked'); }
+        if(dueel) dueel.innerHTML = dueDateTag(ph.weeks, id);
+      });
+    });
+  }
+
+  function toggleStep(id) {
+    if(checked.has(id)) checked.delete(id); else checked.add(id);
+    save(); updateStats();
+  }
+
+  function togglePhase(id) {
+    const body = document.getElementById('body-' + id);
+    const hdr = document.getElementById('hdr-' + id);
+    const chev = document.getElementById('chev-' + id);
+    const open = body.classList.toggle('open');
+    chev.classList.toggle('open', open);
+    hdr.classList.toggle('open', open);
+  }
+
+  function expandAll() {
+    PHASES.forEach(ph => {
+      document.getElementById('body-' + ph.id).classList.add('open');
+      document.getElementById('hdr-' + ph.id).classList.add('open');
+      document.getElementById('chev-' + ph.id).classList.add('open');
+    });
+  }
+
+  function resetAll() {
+    if(!confirm('Reset all progress? This cannot be undone.')) return;
+    checked.clear(); save(); updateStats();
+  }
+
+  function setAdmitDate(v) {
+    admitDate = v; save();
+    const d = new Date(v);
+    const m = d.getMonth();
+    const pill = document.getElementById('sem-pill');
+    if(m >= 7 && m <= 11) { pill.textContent = '→ Winter Semester (WiSe)'; pill.className = 'sem-pill wise'; }
+    else { pill.textContent = '→ Summer Semester (SoSe)'; pill.className = 'sem-pill sose'; }
+    updateStats();
+  }
+
+  function render() {
+    const tl = document.getElementById('timeline');
+    tl.innerHTML = PHASES.map(ph => {
+      const stepsHtml = ph.steps.map(s => `
+        <div class="step-row" id="row-${s.id}">
+          <div class="step-check" id="chk-${s.id}"
+               onclick="toggleStep('${s.id}')"
+               role="checkbox"
+               aria-checked="false"
+               aria-label="${s.title}"
+               tabindex="0"
+               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleStep('${s.id}')}">
+          </div>
+          <div class="step-content">
+            <div class="step-title">${s.title}</div>
+            <div class="step-detail">${s.detail}</div>
+            <div class="step-tags">
+              <span class="tag"><i class="ti ti-clock" style="font-size:11px;vertical-align:-1px"></i> ${s.meta.time}</span>
+              <span class="tag">${s.meta.effort}</span>
+              ${s.urgent ? '<span class="tag urgent"><i class="ti ti-alert-triangle" style="font-size:11px;vertical-align:-1px"></i> Time-sensitive</span>' : ''}
+              <span id="due-${s.id}"></span>
+            </div>
+          </div>
+        </div>`).join('');
+
+      return `
+      <div class="phase-wrap">
+        <div class="phase-header" id="hdr-${ph.id}" onclick="togglePhase('${ph.id}')">
+          <div class="phase-num" style="background:${ph.bg};color:${ph.color}">
+            <i class="ti ${ph.icon}"></i>
+          </div>
+          <div class="phase-meta">
+            <div class="phase-title">${ph.num} &mdash; ${ph.title}</div>
+            <div class="phase-sub">${ph.sub}</div>
+          </div>
+          <div class="phase-right">
+            <span class="ph-badge todo" id="badge-${ph.id}">Not started</span>
+            <i class="ti ti-chevron-down chevron-icon" id="chev-${ph.id}"></i>
+          </div>
+        </div>
+        <div class="phase-body" id="body-${ph.id}">
+          ${ph.note ? `<div class="phase-note"><i class="ti ti-info-circle"></i>${ph.note}</div>` : ''}
+          <div class="steps-list">${stepsHtml}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    // Restore saved admit date
+    if(admitDate) {
+      document.getElementById('admit-date').value = admitDate;
+      setAdmitDate(admitDate);
+    }
+    updateStats();
+  }
+
+  // Initialize page and auth UI
+  window.addEventListener('DOMContentLoaded', async () => {
+    render();
+    updateAuthUI();
+  });
+</script>
+
+</body>
+</html>
